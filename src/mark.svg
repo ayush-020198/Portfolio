@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    :root { --cp-accent: #b11f4b; --cp-accent-fg: #ffffff }
+  </style>
+  <rect width="48" height="48" rx="10" fill="var(--cp-accent)"/>
+  <path d="m5 35 10-22 10 22H14m27-22h-9a5.5 5.5 0 0 0 0 11h4a5.5 5.5 0 0 1 0 11h-5" stroke="var(--cp-accent-fg)" stroke-width="4.2" fill="none"/>
+</svg>
