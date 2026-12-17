@@ -42,9 +42,10 @@ function Landscape() {
         </g>
       </svg>
       <figcaption hidden>
-        <label htmlFor="elevation">Elevation</label>
-        <input id="elevation" type="range" min="0" max="100" defaultValue={elevation} />
-        <output htmlFor="elevation">{elevation}%</output>
+        <span>Flat</span>
+        <input id="elevation" type="range" min="0" max="100" defaultValue={elevation}
+          aria-label="Hill height, from flat to peaks" />
+        <span>Peaks</span>
       </figcaption>
     </figure>
   );

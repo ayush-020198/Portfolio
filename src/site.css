@@ -1,3 +1,25 @@
+/* Gwalior Atlas: sandstone paper, peacock ink and vermilion index contours. */
+:root {
+  --cp-bg: #f5e8d0;
+  --cp-bg-elevated: #fff6e6;
+  --cp-text: #0a403d;
+  --cp-text-muted: #365852;
+  --cp-contour: #145d55;
+  --cp-accent: #b33619;
+  --cp-accent-fg: #fff9ec;
+}
+@media screen {
+  html[data-theme="dark"] {
+    --cp-bg: #092d2d;
+    --cp-bg-elevated: #113938;
+    --cp-text: #f3e4c9;
+    --cp-text-muted: #b4cfc1;
+    --cp-contour: #a3c9b4;
+    --cp-accent: #ff895e;
+    --cp-accent-fg: #291b10;
+  }
+}
+
 * { box-sizing: border-box; }
 [hidden], .print-only { display: none !important; }
 
@@ -6,6 +28,11 @@ body {
   background: var(--cp-bg);
   color: var(--cp-text);
   font: 1rem/1.6 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+  --cp-surface: var(--cp-bg-elevated);
+  --cp-border-strong: var(--cp-text-muted);
+  --cp-accent-hover: color-mix(in srgb, var(--cp-accent) 84%, var(--cp-text));
+  --cp-accent-soft: color-mix(in srgb, var(--cp-accent) 9%, var(--cp-bg-elevated));
+  --cp-highlight: color-mix(in srgb, var(--cp-accent) 14%, transparent);
   --cp-subtle: color-mix(in srgb, var(--cp-text-muted) 65%, var(--cp-text));
   --cp-line: color-mix(in srgb, var(--cp-text) 18%, var(--cp-bg));
   -webkit-tap-highlight-color: var(--cp-highlight);
@@ -110,15 +137,15 @@ nav a { padding-block: 12px; }
   width: 100%;
   background: radial-gradient(var(--cp-line) .85px, transparent 1px) center / 16px 16px;
 }
-.registration { stroke: var(--cp-border-strong); }
-#contours { stroke: var(--cp-accent); fill: var(--cp-bg); stroke-width: 1.45; }
+.registration { stroke: var(--cp-accent); }
+#contours { stroke: var(--cp-contour); fill: var(--cp-bg); stroke-width: 1.45; }
+#contours path:nth-child(17n + 7) { stroke: var(--cp-accent); stroke-width: 2; }
 figcaption, .label {
   font: .78rem/1.4 Consolas, "Courier New", Courier, monospace;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
 figcaption { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--cp-subtle); margin-top: 8px; }
-figcaption output { width: 4ch; text-align: right; }
 input[type="range"] { margin: 0; height: 44px; width: 42%; accent-color: var(--cp-accent); }
 
 .section {
