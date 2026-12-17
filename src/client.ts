@@ -27,13 +27,11 @@ theme.addEventListener('click', () => {
 });
 
 const slider = document.querySelector<HTMLInputElement>('#elevation')!;
-const value = document.querySelector<HTMLOutputElement>('figcaption output')!;
 const paths = document.querySelectorAll('#contours path');
-document.querySelector('figcaption')!.hidden = false;
+slider.closest('figcaption')!.hidden = false;
 slider.addEventListener('input', () => {
   const lines = contours(slider.valueAsNumber);
   paths.forEach((path, i) => path.setAttribute('d', lines[i]));
-  value.value = `${slider.value}%`;
 });
 
 const print = document.querySelector<HTMLButtonElement>('#print')!;

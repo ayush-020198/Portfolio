@@ -77,6 +77,20 @@ test('theme works from the keyboard, persists, and respects a preview override',
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
 });
 
+test('the hill height slider keeps its Flat and Peaks labels while the terrain changes', async t => {
+  const page = await visit(t, { viewport: { width: 360, height: 780 } });
+  const figure = page.locator('figure');
+  const slider = figure.getByRole('slider', { name: /hill height/i });
+  const height = () => figure.locator('#contours').evaluate(lines => lines.getBBox().height);
+  const initial = await height();
+  assert.match(await figure.innerText(), /^\s*flat\s*peaks\s*$/i);
+  await slider.press('Home');
+  assert.ok(await height() < initial, 'Home flattens the hills');
+  await slider.press('End');
+  assert.ok(await height() > initial, 'End raises the peaks');
+  assert.match(await figure.innerText(), /^\s*flat\s*peaks\s*$/i);
+});
+
 test('a bookmarked case study keeps its title and content when skipping navigation', async t => {
   const page = await visit(t);
   const home = await page.title();
