@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const param = new URLSearchParams(window.location.search).get("scoutTheme");
+        const theme =
+          param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <script>
+      if (!new URLSearchParams(location.search).get('scoutTheme')) {
+        try {
+          const stored = localStorage.getItem('darkMode');
+          if (stored === 'true' || stored === 'false') {
+            document.documentElement.dataset.theme = stored === 'true' ? 'dark' : 'light';
+          }
+        } catch (error) {
+          console.warn('Saved theme is unavailable. Using the system preference.', error);
+        }
+      }
+    </script>
+    <title>Ayush Shrivastava | Software Engineer at Microsoft</title>
+    <meta name="description" content="Software engineer at Microsoft and IIIT Gwalior alumnus. Explore Ayush's projects, from evidence-linked tender search to email surveys and price tracking." />
+    <link rel="canonical" href="https://ayush-020198.github.io/Portfolio/" />
+    <meta property="og:title" content="Ayush Shrivastava | Software Engineer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content="Three engineering case studies and a hands-on experiment with an Indian tender amendment." />
+    <meta property="og:url" content="https://ayush-020198.github.io/Portfolio/" />
+    <meta property="og:image" content="https://ayush-020198.github.io/Portfolio/preview.png" />
+    <meta property="og:image:alt" content="Ayush Shrivastava, software engineer at Microsoft" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./src/mark.svg?inline" />
+    <style>
+      :root {
+        color-scheme: light;
+        --cp-bg: #f7f4ef;
+        --cp-bg-elevated: #fcfbf8;
+        --cp-surface: #ffffff;
+        --cp-surface-soft: #f5f5f5;
+        --cp-border: #dedede;
+        --cp-border-strong: #919191;
+        --cp-text: #242424;
+        --cp-text-muted: #5c5c5c;
+        --cp-text-soft: #6f6f6f;
+        --cp-accent: #b11f4b;
+        --cp-accent-hover: #9a1a41;
+        --cp-accent-soft: rgba(177, 31, 75, 0.08);
+        --cp-accent-fg: #ffffff;
+        --cp-success: #16a34a;
+        --cp-danger: #dc2626;
+        --cp-warning: #f59e0b;
+        --cp-link: #0078d4;
+        --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+        --cp-overlay: rgba(255, 255, 255, 0.8);
+        --cp-panel: rgba(255, 255, 255, 0.86);
+        --cp-panel-strong: rgba(255, 255, 255, 0.96);
+        --cp-sheen: rgba(255, 255, 255, 0.55);
+        --cp-highlight: rgba(177, 31, 75, 0.12);
+      }
+      @media screen {
+        html[data-theme="dark"] {
+          color-scheme: dark;
+          --cp-bg: #3d3b3a;
+          --cp-bg-elevated: #343231;
+          --cp-surface: #292929;
+          --cp-surface-soft: #2e2e2e;
+          --cp-border: #474747;
+          --cp-border-strong: #5f5f5f;
+          --cp-text: #dedede;
+          --cp-text-muted: #919191;
+          --cp-text-soft: #b0b0b0;
+          --cp-accent: #fd8ea1;
+          --cp-accent-hover: #fb7b91;
+          --cp-accent-soft: rgba(253, 142, 161, 0.14);
+          --cp-accent-fg: #1a1a1a;
+          --cp-success: #4ade80;
+          --cp-danger: #f87171;
+          --cp-warning: #fbbf24;
+          --cp-link: #4da6ff;
+          --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+          --cp-overlay: rgba(41, 41, 41, 0.88);
+          --cp-panel: rgba(41, 41, 41, 0.72);
+          --cp-panel-strong: rgba(41, 41, 41, 0.96);
+          --cp-sheen: rgba(255, 255, 255, 0.04);
+          --cp-highlight: rgba(253, 142, 161, 0.12);
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./src/site.css" />
+  </head>
+  <body id="top">
+    <!--portfolio-->
+    <script type="module" src="./src/client.ts"></script>
+  </body>
+</html>
